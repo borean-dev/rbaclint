@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.borean-dev/rbaclint",
+  "title": "RBACLint",
+  "description": "Audit Kubernetes RBAC manifests in CI for cluster-admin escalation, wildcards, and secret access.",
+  "websiteUrl": "https://rbaclint.borean.dev",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/borean-dev/rbaclint",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/borean-dev/rbaclint/releases/download/v1.0.0/rbaclint-1.0.0.mcpb",
+      "fileSha256": "ffe46df14f7e11fc2b05d2d7f7f8c49459b42f762e05e5ddd6e47b4f99325d82",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

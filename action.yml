@@ -1,0 +1,21 @@
+name: RBACLint Kubernetes RBAC Gate
+description: "Audit Kubernetes RBAC manifests in CI for cluster-admin escalation, wildcards, and secret access."
+branding: { icon: shield, color: blue }
+inputs:
+  file:
+    description: Path to a rendered Kubernetes YAML file in the checkout
+    default: rbac.yaml
+  fail-on:
+    description: Minimum severity to block (critical, high, medium, low or none)
+    default: high
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+    - shell: bash
+      env:
+        RBAC_FILE: ${{ inputs.file }}
+        RBAC_THRESHOLD: ${{ inputs.fail-on }}
+      run: node "$GITHUB_ACTION_PATH/src/cli.ts" check "$RBAC_FILE" --format github --fail-on "$RBAC_THRESHOLD"
